@@ -1,0 +1,2 @@
+docker run -p 3000:3000 --name w1-frontend --env-file .env.local w1-frontend
+docker run -p 8000:8000 --name w1-backend --env-file .env w1-backend

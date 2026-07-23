@@ -1,0 +1,144 @@
+/* ===== Global Styles ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, #1f2937, #374151);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===== Main Container ===== */
+.container {
+  max-width: 700px;
+  margin: -40px auto 40px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Title ===== */
+.title {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+/* ===== Form Groups ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+/* ===== Labels ===== */
+label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
+
+/* ===== Inputs & Textarea ===== */
+input,
+textarea,
+.react-datepicker-wrapper input {
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* ===== Focus Effects ===== */
+input:focus,
+textarea:focus,
+.react-datepicker-wrapper input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* ===== Textarea ===== */
+textarea {
+  resize: none;
+}
+
+/* ===== Button ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* Disabled Button */
+button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== Output Section ===== */
+.output {
+  margin-top: 25px;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===== Markdown Styling ===== */
+.output h1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.output h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.output p {
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.output strong {
+  color: #111827;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .container {
+    margin: -20px 10px 20px;
+    padding: 20px;
+  }
+
+  .header {
+    font-size: 20px;
+    padding: 30px 10px;
+  }
+}

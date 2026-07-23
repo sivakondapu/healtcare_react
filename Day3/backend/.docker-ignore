@@ -1,0 +1,44 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables (do NOT bake into image)
+.env
+.env.*
+
+# Git
+.git
+.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Tests (optional – exclude if not needed in image)
+tests/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Docker files (optional)
+Dockerfile
+docker-compose.yml
+
+# Node (if frontend exists later)
+node_modules/

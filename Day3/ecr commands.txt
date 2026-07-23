@@ -1,0 +1,75 @@
+Step 1: Set variables (PowerShell)
+
+        $PROFILE="aiengineer"
+        $REGION="ap-south-1"
+
+        $ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text --profile $PROFILE)
+
+        $FRONTEND_REPO="w1_frontend"
+        $BACKEND_REPO="w1_backend"
+
+    $TAG="latest"
+📦 Step 2: Create ECR repositories (one-time only)
+        aws ecr create-repository `
+        --repository-name $FRONTEND_REPO `
+        --region $REGION `
+        --profile $PROFILE
+
+        aws ecr create-repository `
+        --repository-name $BACKEND_REPO `
+        --region $REGION `
+        --profile $PROFILE
+step3: ECR repository login :
+        aws ecr get-login-password `
+        --region $REGION `
+        --profile $PROFILE | docker login `
+        --username AWS `
+        --password-stdin "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"
+
+        # 🔐 AWS ECR Docker Login - Explanation
+
+        # This command logs Docker into AWS ECR so you can push/pull images
+
+        aws ecr get-login-password \                # 1. Get temporary auth token (valid ~12 hrs)
+        --region $REGION \                       # 2. Specify AWS region (e.g., us-east-1)
+        --profile $PROFILE | \                  # 3. Use specific AWS CLI profile (e.g., aiengineer)
+
+        docker login \                             # 4. Docker login command
+        --username AWS \                         # 5. Username must be 'AWS' (fixed for ECR)
+        --password-stdin \                       # 6. Read password securely from stdin (pipe)
+        "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com"  # 7. Your ECR registry URL
+
+        # 🔁 Flow:
+        # AWS CLI → generates token → piped to Docker → Docker logs into ECR
+
+        # ⚙️ Example:
+        # REGION=us-east-1
+        # PROFILE=aiengineer
+        # ACCOUNT_ID=123456789012
+        # Registry URL: 123456789012.dkr.ecr.us-east-1.amazonaws.com
+
+        # 🚨 Notes:
+        # - Required before docker push/pull
+        # - Token expires in ~12 hours
+        # - More secure than old 'aws ecr get-login'
+
+Step 4: Build Docker images
+        # Backend
+        docker build --platform linux/amd64 -t $BACKEND_REPO ./backend
+
+        # Frontend
+        docker build --platform linux/amd64 -t $FRONTEND_REPO ./frontend
+Step 5: Tag images for ECR
+        # Backend
+        docker tag ${BACKEND_REPO}:${TAG} `
+        "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/${BACKEND_REPO}:${TAG}"
+
+        # Frontend
+        docker tag ${FRONTEND_REPO}:${TAG} `
+        "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/${FRONTEND_REPO}:${TAG}"
+Step 6: Push images to ECR
+        # Backend
+        docker push "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/${BACKEND_REPO}:${TAG}"
+
+        # Frontend
+        docker push "$ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com/${FRONTEND_REPO}:${TAG}"
